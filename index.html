@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Viking Performance — Podcast Episode Blueprint · Episode 03</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;500;600&family=Barlow:wght@300;400;500&family=Cormorant+Garamond:ital,wght@1,300;1,400&display=swap" rel="stylesheet">
+<style>
+/* ============ DGM BLUEPRINT DESIGN SYSTEM ============ */
+:root{
+  --black:#080808; --card:#111111; --border:#1E1E1E; --border-mid:#2A2A2A;
+  --copper:#BB725A; --copper-light:#D4937D; --copper-dark:#8A4F3B;
+  --white:#F5F3F0; --muted:#777777;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--white);font-family:'Barlow',sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden;position:relative;-webkit-font-smoothing:antialiased;}
+
+/* GRAIN */
+.grain{position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:0.04;mix-blend-mode:overlay;}
+
+/* CONTAINER + RHYTHM */
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(20px,5vw,64px);}
+section{padding:clamp(56px,9vw,120px) 0;position:relative;}
+
+/* TYPE */
+h1,h2,h3{font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:0.02em;line-height:0.98;}
+p{font-weight:300;color:#bdbab4;}
+p strong,strong{color:var(--white);font-weight:500;}
+.serif,.accent-serif{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;color:var(--copper-light);}
+
+/* EYEBROW (with sec-num + leading dash) */
+.eyebrow{font-family:'Barlow Condensed',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:0.42em;font-size:clamp(0.62rem,1.3vw,0.74rem);color:var(--copper);margin-bottom:clamp(18px,3vw,28px);display:flex;align-items:center;gap:14px;}
+.eyebrow::before{content:"";width:32px;height:1px;background:var(--copper);display:inline-block;flex-shrink:0;}
+
+/* SECTION TITLE (big two-line Bebas) */
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.4rem,7vw,4.6rem);color:var(--white);margin-bottom:clamp(24px,4vw,44px);text-transform:uppercase;line-height:0.92;letter-spacing:0.02em;}
+
+/* LEAD */
+.lead,.lead.muted{font-family:'Barlow',sans-serif;font-weight:300;font-size:clamp(1rem,2vw,1.18rem);color:#cfccc6;max-width:66ch;line-height:1.7;}
+
+/* DIVIDERS */
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--copper-dark) 18%,var(--copper) 50%,var(--copper-dark) 82%,transparent);border:none;margin:0 auto;width:100%;opacity:0.55;}
+.divider-block{padding:0;}
+.divider-block .wrap{padding-top:0;padding-bottom:0;}
+/* legacy dividers mapped */
+.copper-divider{height:1px;border:0;background:linear-gradient(90deg,transparent,var(--copper-dark) 18%,var(--copper) 50%,var(--copper-dark) 82%,transparent);opacity:0.55;}
+.copper-rule{width:48px;height:1px;background:var(--copper);border:0;margin-bottom:28px;}
+
+/* ============ MOTION ============ */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1);}
+.reveal.in{opacity:1;transform:none;}
+
+/* ============ LOGO LOCKUP (equalizer) ============ */
+.lockup{display:inline-flex;align-items:center;gap:14px;z-index:2;}
+.lockup-mark{display:flex;gap:3px;align-items:flex-end;height:26px;}
+.lockup-mark span{display:block;width:3px;background:var(--copper);border-radius:1px;animation:grind 2.2s ease-in-out infinite;}
+.lockup-mark span:nth-child(1){height:40%;animation-delay:0s;}
+.lockup-mark span:nth-child(2){height:75%;animation-delay:.2s;}
+.lockup-mark span:nth-child(3){height:55%;animation-delay:.4s;}
+.lockup-mark span:nth-child(4){height:100%;animation-delay:.6s;}
+@keyframes grind{0%,100%{transform:scaleY(1);opacity:0.85;}50%{transform:scaleY(0.45);opacity:1;}}
+.lockup-name{font-family:'Barlow Condensed',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:0.34em;font-size:0.82rem;color:var(--white);}
+
+/* ============ HERO ============ */
+header.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding-top:clamp(36px,6vw,56px);padding-bottom:clamp(36px,6vw,56px);position:relative;}
+header.hero::after{content:"";position:absolute;bottom:0;left:0;right:0;height:44%;background:radial-gradient(ellipse at 30% 100%,rgba(187,114,90,0.12),transparent 70%);pointer-events:none;}
+.hero-top{position:relative;z-index:2;}
+.hero-mid{position:relative;z-index:2;}
+.hero-client{font-family:'Barlow Condensed',sans-serif;font-weight:400;letter-spacing:0.34em;text-transform:uppercase;color:var(--copper);font-size:clamp(0.8rem,2vw,1rem);margin-bottom:clamp(20px,3vw,30px);}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,11vw,8rem);text-transform:uppercase;color:var(--white);line-height:0.86;letter-spacing:0.02em;}
+.hero-title .row2{color:var(--copper);display:block;}
+.hero-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;color:var(--copper-light);font-size:clamp(1.2rem,3vw,1.9rem);margin-top:clamp(20px,3vw,30px);max-width:44ch;line-height:1.35;}
+.hero-meta{display:flex;flex-wrap:wrap;gap:clamp(16px,3vw,42px);margin-top:clamp(30px,4vw,46px);font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.18em;font-size:0.78rem;color:var(--muted);}
+.hero-meta span strong{color:var(--white);font-weight:500;}
+.hero-scroll{position:relative;z-index:2;font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.3em;font-size:0.64rem;color:var(--muted);display:flex;align-items:center;gap:12px;}
+.hero-scroll::after{content:"";width:44px;height:1px;background:var(--copper-dark);}
+
+/* ACT-BREAK HERO */
+.act-break{background:linear-gradient(180deg,var(--black),#0c0a09 55%,var(--black));border-top:1px solid var(--border);border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+.act-break::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 0%,rgba(187,114,90,0.12),transparent 60%);pointer-events:none;}
+.p2-hero{min-height:66svh;display:flex;flex-direction:column;justify-content:center;padding:clamp(60px,10vw,120px) 0;position:relative;z-index:2;}
+.p2-part{font-family:'Barlow Condensed',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:0.4em;font-size:clamp(0.64rem,1.4vw,0.78rem);color:var(--copper);margin-bottom:clamp(22px,3vw,32px);display:flex;align-items:center;gap:14px;}
+.p2-part::before{content:"";width:44px;height:1px;background:var(--copper);}
+
+/* ============ CARDS ============ */
+.card-grid{display:grid;gap:clamp(14px,2vw,22px);grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:clamp(28px,4vw,44px);}
+.card-grid.grid-2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
+.card{background:var(--card);border:1px solid var(--border);padding:clamp(26px,3.4vw,38px);position:relative;overflow:hidden;transition:border-color .5s ease,transform .5s ease;}
+.card::before{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--copper),var(--copper-dark));opacity:0;transition:opacity .5s ease;}
+.card:hover{border-color:var(--copper-dark);transform:translateY(-3px);}
+.card:hover::before{opacity:1;}
+.card-index{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:2rem;color:var(--copper-dark);display:block;margin-bottom:14px;line-height:0.8;}
+.card-title{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:0.78rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--white);margin-bottom:14px;}
+.card-body{font-family:'Barlow',sans-serif;font-weight:300;font-size:0.92rem;color:#c5c2bc;line-height:1.7;}
+.card-body strong{color:var(--white);}
+
+/* PROSE */
+.prose p{font-family:'Barlow',sans-serif;font-weight:300;font-size:clamp(1rem,1.5vw,1.08rem);line-height:1.85;color:#bdbab4;margin-bottom:20px;max-width:70ch;}
+.prose p strong{color:var(--white);}
+.prose h3{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.5rem,3.4vw,2.1rem);color:var(--white);margin:40px 0 18px;text-transform:uppercase;letter-spacing:0.02em;}
+.mono-label{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:0.66rem;letter-spacing:0.24em;text-transform:uppercase;color:var(--copper);}
+
+/* STATEMENT / PULL-QUOTE */
+.statement{border-left:2px solid var(--copper);padding:clamp(28px,4vw,52px) clamp(24px,4vw,56px);background:linear-gradient(100deg,rgba(187,114,90,0.06),transparent 60%);margin:clamp(28px,4vw,40px) 0;}
+.statement p{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:clamp(1.4rem,3.6vw,2.3rem);line-height:1.32;color:var(--white);max-width:none;margin:0;}
+.statement .accent{color:var(--copper-light);}
+
+/* PANEL */
+.panel{border:1px solid var(--copper-dark);background:linear-gradient(120deg,rgba(187,114,90,0.10),transparent 60%);padding:clamp(30px,4.5vw,52px);margin-top:clamp(24px,3vw,32px);}
+
+/* CHIPS / PILLS */
+.pillars{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
+.pill{font-family:'Barlow Condensed',sans-serif;font-weight:500;font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--copper-light);border:1px solid var(--copper-dark);background:transparent;display:inline-block;padding:6px 14px;transition:background .3s ease,color .3s ease;}
+.pill:hover{background:var(--copper);color:var(--black);}
+.pill.lead-pill{background:rgba(187,114,90,0.12);}
+.tier-badge{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-weight:500;font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--copper-light);border:1px solid var(--copper-dark);padding:8px 18px;margin-top:24px;}
+
+/* TICK / DOT LISTS */
+.dot-list{list-style:none;margin-top:12px;}
+.dot-list li{font-size:1rem;color:#bdbab4;padding:12px 0 12px 20px;position:relative;border-top:1px solid var(--border);line-height:1.6;}
+.dot-list li:first-child{border-top:none;}
+.dot-list li::before{content:"";position:absolute;left:0;top:21px;width:8px;height:1px;background:var(--copper);}
+.dot-list li strong{color:var(--copper-light);}
+
+/* NUMBERED LIST */
+.num-list{list-style:none;counter-reset:n;margin-top:12px;}
+.num-list li{position:relative;padding:14px 0 14px 44px;font-size:1rem;line-height:1.6;color:#bdbab4;border-top:1px solid var(--border);counter-increment:n;}
+.num-list li:first-child{border-top:none;}
+.num-list li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:13px;font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--copper-dark);letter-spacing:0.04em;}
+.num-list li b{font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:0.04em;color:var(--white);text-transform:uppercase;font-size:0.94em;}
+
+/* ============ TOC ============ */
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin-top:clamp(24px,3vw,32px);}
+.toc a{background:var(--card);padding:18px 24px;display:flex;gap:16px;align-items:baseline;text-decoration:none;transition:background .4s ease;}
+.toc a:hover{background:#151110;}
+.toc a .n{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.3rem;color:var(--copper-dark);min-width:30px;}
+.toc a .t{font-family:'Barlow Condensed',sans-serif;font-weight:500;font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;color:#cfccc6;transition:color .3s ease;}
+.toc a:hover .t{color:var(--white);}
+
+/* ============ ACCORDION (elevated) ============ */
+.accordion{display:grid;gap:1px;background:var(--border);border:1px solid var(--border);margin-top:clamp(24px,3vw,36px);}
+.acc-item{background:var(--card);transition:background .45s ease;position:relative;}
+.acc-item::before{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--copper),var(--copper-dark));opacity:0;transition:opacity .45s ease;z-index:2;}
+.acc-item.open{background:#151110;}
+.acc-item.open::before{opacity:1;}
+.acc-head{width:100%;background:none;border:0;cursor:pointer;text-align:left;display:flex;align-items:center;gap:20px;padding:clamp(22px,3vw,30px) clamp(24px,3.4vw,36px);color:inherit;font-family:inherit;transition:background .3s ease;}
+.acc-head:hover{background:rgba(187,114,90,0.03);}
+.acc-head:focus-visible{outline:1px solid var(--copper);outline-offset:-2px;}
+.acc-cat{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.7rem;color:var(--copper-dark);flex-shrink:0;min-width:36px;line-height:0.9;transition:color .4s ease;}
+.acc-item.open .acc-cat{color:var(--copper-light);}
+.acc-title{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:clamp(0.9rem,1.6vw,1.05rem);letter-spacing:0.12em;text-transform:uppercase;color:var(--white);flex:1;transition:color .4s ease;}
+.acc-item.open .acc-title{color:var(--copper-light);}
+.acc-count{font-family:'Barlow Condensed',sans-serif;font-weight:400;font-size:0.66rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);flex-shrink:0;}
+.acc-icon{flex-shrink:0;width:34px;height:34px;border-radius:50%;border:1px solid var(--copper-dark);position:relative;margin-left:6px;transition:border-color .4s ease,background .4s ease;background:radial-gradient(circle at 50% 30%,rgba(187,114,90,0.10),rgba(8,8,8,0.2));}
+.acc-item.open .acc-icon{border-color:var(--copper);}
+.acc-icon::before,.acc-icon::after{content:"";position:absolute;background:var(--copper);transition:transform .4s cubic-bezier(.2,.7,.2,1),opacity .4s ease;}
+.acc-icon::before{top:50%;left:50%;width:12px;height:1.5px;transform:translate(-50%,-50%);}
+.acc-icon::after{top:50%;left:50%;width:1.5px;height:12px;transform:translate(-50%,-50%);}
+.acc-item.open .acc-icon::after{transform:translate(-50%,-50%) scaleY(0);opacity:0;}
+.acc-panel{max-height:0;overflow:hidden;transition:max-height .6s cubic-bezier(.2,.7,.2,1);}
+.acc-item.open .acc-panel{max-height:24000px;}
+.acc-inner{padding:4px clamp(24px,3.4vw,36px) clamp(24px,3.4vw,34px);}
+
+/* COPY ITEMS */
+.citem{border-top:1px solid var(--border);padding:22px 0;position:relative;}
+.citem:first-child{border-top:0;}
+.citem-label{display:block;}
+.citem-body{font-family:'Barlow',sans-serif;font-weight:300;font-size:0.96rem;line-height:1.75;color:#c5c2bc;white-space:pre-wrap;padding-right:82px;}
+.citem-body .q{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--copper-light);font-size:1.08rem;}
+.citem-meta{margin-bottom:12px;font-family:'Barlow Condensed',sans-serif;font-weight:400;font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);padding-right:82px;}
+.citem-meta b{color:var(--copper-light);font-weight:600;}
+.copy-btn{position:absolute;top:22px;right:0;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--copper-light);background:transparent;border:1px solid var(--copper-dark);padding:7px 14px;cursor:pointer;transition:all .3s ease;}
+.copy-btn:hover{background:var(--copper);color:var(--black);border-color:var(--copper);}
+.copy-btn.copied{background:var(--copper-dark);color:var(--white);border-color:var(--copper-dark);}
+
+/* ============ REELS ============ */
+.reel{border-top:1px solid var(--border);padding:clamp(24px,3vw,30px) 0;transition:border-color .4s ease;}
+.reel:first-child{border-top:0;}
+.reel-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.4rem,3vw,1.9rem);letter-spacing:0.03em;color:var(--white);margin-bottom:10px;text-transform:uppercase;}
+.reel-row{font-size:0.9rem;color:#bdbab4;line-height:1.7;margin-top:7px;}
+.reel-row b{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:0.64rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--copper);margin-right:10px;}
+.reel-row .hookline{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem;color:var(--copper-light);}
+
+/* ============ CALENDAR (tiles) ============ */
+.week{margin-top:clamp(36px,4vw,48px);}
+.week-label{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.7rem,3.4vw,2.3rem);letter-spacing:0.04em;color:var(--white);margin-bottom:4px;text-transform:uppercase;}
+.week-theme{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.05rem,2vw,1.3rem);color:var(--copper-light);margin-bottom:20px;}
+.cal-row{display:grid;grid-template-columns:130px 140px 1fr;gap:1px;background:var(--border);border:1px solid var(--border);}
+.cal-row + .cal-row{border-top:none;}
+.cal-cell{background:var(--card);padding:15px 18px;font-size:0.86rem;color:#bdbab4;line-height:1.55;transition:background .4s ease;}
+.cal-row:hover .cal-cell{background:#151110;}
+.cal-cell.plat{font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--copper-light);font-size:0.68rem;}
+.cal-cell.type{font-family:'Barlow Condensed',sans-serif;font-weight:400;letter-spacing:0.08em;text-transform:uppercase;color:var(--white);font-size:0.68rem;}
+.cal-head .cal-cell{background:#0d0b0a;color:var(--copper);font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;}
+.cal-head:hover .cal-cell{background:#0d0b0a;}
+
+/* ============ FOOTER ============ */
+footer{padding:clamp(50px,7vw,80px) 0 clamp(40px,5vw,60px);text-align:center;position:relative;}
+footer .lockup{justify-content:center;}
+.footer-mark{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.4rem,7vw,4.4rem);color:var(--white);text-transform:uppercase;letter-spacing:0.04em;margin-top:clamp(30px,4vw,46px);}
+.footer-tag{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--copper-light);font-size:clamp(1.1rem,3vw,1.5rem);margin-top:10px;}
+.footer-meta{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.3em;font-size:0.66rem;color:var(--muted);margin-top:24px;}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:820px){
+  .cal-row{grid-template-columns:1fr;}
+  .cal-row .cal-cell{border-bottom:1px solid var(--border);}
+  .citem-body,.citem-meta{padding-right:0;}
+  .copy-btn{position:static;display:inline-block;margin-bottom:12px;}
+  .acc-head{gap:14px;}
+}
+
+/* ============ PRINT ============ */
+@media print{
+  body{background:#fff;color:#000;}
+  .grain,header.hero::after,.act-break::after{display:none;}
+  .reveal{opacity:1!important;transform:none!important;}
+  .card,.acc-item,.citem,.reel,.cal-row,.panel,.statement,.toc a{break-inside:avoid;}
+  .acc-panel{max-height:none!important;overflow:visible!important;}
+  section{padding:24px 0;}
+  header.hero,.p2-hero{min-height:auto;}
+  .hero-title,.section-title,.card-title,.reel-title,.week-label,.footer-mark{color:#111;}
+  p,.lead,.card-body,.citem-body,.prose p{color:#333;}
+  .divider,.copper-divider{opacity:1;}
+  .lockup-mark span{animation:none!important;}
+}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none;}
+  html{scroll-behavior:auto;}
+  .lockup-mark span{animation:none!important;}
+}
+
+/* ===== EPISODE-BLUEPRINT ADDITIONS (same design language) ===== */
+/* framework callout panel */
+.framework{border:1px solid var(--copper-dark);background:linear-gradient(120deg,rgba(187,114,90,0.10),transparent 62%);padding:clamp(28px,4vw,46px);margin-top:clamp(24px,3vw,34px);position:relative;}
+.framework .fw-eyebrow{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:0.66rem;letter-spacing:0.24em;text-transform:uppercase;color:var(--copper);margin-bottom:14px;display:flex;align-items:center;gap:12px;}
+.framework .fw-eyebrow::before{content:"";width:26px;height:1px;background:var(--copper);}
+.framework .fw-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.7rem,4vw,2.6rem);color:var(--white);text-transform:uppercase;letter-spacing:0.02em;line-height:0.98;margin-bottom:10px;}
+.framework .fw-tag{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.05rem,2.2vw,1.35rem);color:var(--copper-light);margin-bottom:22px;}
+.fw-steps{list-style:none;counter-reset:fw;display:grid;gap:1px;background:var(--border);border:1px solid var(--border);}
+.fw-steps li{background:var(--card);padding:20px 22px 20px 62px;position:relative;counter-increment:fw;font-size:0.98rem;line-height:1.6;color:#c5c2bc;}
+.fw-steps li::before{content:counter(fw);position:absolute;left:22px;top:18px;font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--copper);letter-spacing:0.03em;}
+.fw-steps li b{font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--white);font-size:0.9em;display:block;margin-bottom:3px;}
+
+/* conversation flow — the 9-part interview accordion uses .acc + inner blocks */
+.qblock{margin-top:4px;}
+.qb-label{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:0.62rem;letter-spacing:0.26em;text-transform:uppercase;color:var(--copper);margin:22px 0 8px;}
+.qb-label:first-child{margin-top:0;}
+.qb-primary{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.15rem,2.4vw,1.5rem);line-height:1.4;color:var(--white);}
+.qb-list{list-style:none;margin-top:4px;}
+.qb-list li{position:relative;padding:7px 0 7px 20px;font-size:0.95rem;line-height:1.6;color:#bdbab4;}
+.qb-list li::before{content:"";position:absolute;left:0;top:15px;width:8px;height:1px;background:var(--copper);}
+.qb-note{font-size:0.95rem;line-height:1.7;color:#bdbab4;}
+.qb-note .soundbite{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--copper-light);font-size:1.08rem;}
+
+/* run-of-show timeline */
+.ros{display:grid;gap:1px;background:var(--border);border:1px solid var(--border);margin-top:clamp(24px,3vw,34px);}
+.ros-row{display:grid;grid-template-columns:104px 1fr;gap:1px;background:var(--border);}
+.ros-row > div{background:var(--card);padding:16px 20px;transition:background .4s ease;}
+.ros-row:hover > div{background:#151110;}
+.ros-time{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--copper-light);letter-spacing:0.03em;}
+.ros-seg b{font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--white);font-size:0.82rem;display:block;margin-bottom:4px;}
+.ros-seg span{font-size:0.88rem;color:#bdbab4;line-height:1.55;}
+@media(max-width:820px){.ros-row{grid-template-columns:1fr;}}
+
+/* prep checklist ticks (client-facing, warm) */
+.prep-list{list-style:none;margin-top:12px;}
+.prep-list li{position:relative;padding:13px 0 13px 34px;font-size:1rem;line-height:1.6;color:#bdbab4;border-top:1px solid var(--border);}
+.prep-list li:first-child{border-top:none;}
+.prep-list li::before{content:"";position:absolute;left:2px;top:17px;width:14px;height:8px;border-left:1.5px solid var(--copper);border-bottom:1.5px solid var(--copper);transform:rotate(-45deg);}
+.prep-list li strong{color:var(--copper-light);}
+
+</style>
+</head><svg class="grain"><filter id="grainf"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap hero-top">
+    <div class="lockup">
+      <div class="lockup-mark"><span></span><span></span><span></span><span></span></div>
+      <div class="lockup-name">Daily Grind Media</div>
+    </div>
+  </div>
+  <div class="wrap hero-mid">
+    <div class="hero-client reveal">Episode Blueprint &middot; Recording Guide</div>
+    <h1 class="hero-title reveal">Viking<br>Performance<span class="row2">Episode 03</span></h1>
+    <p class="hero-sub reveal">"You Don't Need A Better Program. You Need A Better Framework." &mdash; the episode that turns the comeback into a teachable system.</p>
+    <div class="hero-meta reveal">
+      <span><strong>Episode 03</strong> &middot; The Framework Episode</span>
+      <span><strong>Prepared by</strong> Daily Grind Media</span>
+      <span><strong>Status</strong> Ready To Record</span>
+    </div>
+  </div>
+  <div class="wrap"><div class="hero-scroll reveal">Scroll to begin</div></div>
+</header>
+
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+
+<!-- TOC -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="sec-num">00</span> Inside This Guide</div>
+    <h2 class="section-title reveal">The Recording<br>Guide</h2>
+    <div class="toc reveal">
+      <a href="#s1"><span class="n">01</span><span class="t">Why This Episode, Why Now</span></a>
+      <a href="#s2"><span class="n">02</span><span class="t">Episode Thesis &amp; Core Message</span></a>
+      <a href="#s3"><span class="n">03</span><span class="t">The Signature Framework</span></a>
+      <a href="#s4"><span class="n">04</span><span class="t">Supporting Teaching Models</span></a>
+      <a href="#s5"><span class="n">05</span><span class="t">New Stories To Tell</span></a>
+      <a href="#s6"><span class="n">06</span><span class="t">The Conversation Flow</span></a>
+      <a href="#s7"><span class="n">07</span><span class="t">Run Of Show</span></a>
+      <a href="#s8"><span class="n">08</span><span class="t">Soundbite Targets</span></a>
+      <a href="#s9"><span class="n">09</span><span class="t">Clip Hunting List</span></a>
+      <a href="#s10"><span class="n">10</span><span class="t">Preparation &amp; Talking Points</span></a>
+      <a href="#s11"><span class="n">11</span><span class="t">Authority Platform Fit</span></a>
+      <a href="#s12"><span class="n">12</span><span class="t">Recording-Day Checklist</span></a>
+    </div>
+  </div>
+</section>
+
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+
+<!-- 1. WHY THIS EPISODE -->
+<section id="s1">
+  <div class="wrap prose">
+    <div class="eyebrow reveal"><span class="sec-num">01</span> Why This Episode, Why Now</div>
+    <h2 class="section-title reveal">The Natural<br>Next Move</h2>
+    <p class="reveal">Episode 2 did the hard, human work: it told the story of losing everything and earned the audience's trust through the comeback. That episode proved <strong>who Shane is</strong>. This one proves <strong>how he thinks</strong> &mdash; and that's the piece that turns a compelling story into a coaching authority people actually hire.</p>
+    <p class="reveal">The market research pointed to one gap louder than any other: almost everyone in fitness shows people <strong>what to do</strong>, and almost no one teaches them <strong>how to think</strong>. Decision fatigue and program-hopping are the audience's deepest frustration. This episode walks straight into that white space and plants a flag with Shane's signature belief &mdash; the one line the whole platform is built to own.</p>
+    <div class="statement reveal"><p>"Most people don't need a better program. They need <span class="accent">a better framework."</span></p></div>
+    <p class="reveal">Strategically, this is the episode that converts Episode 2's emotional capital into intellectual property. It takes the lens Shane earned in a hospital bed &mdash; energy management, disciplined flexibility, execution over perfection &mdash; and makes it <strong>teachable, nameable, and repeatable.</strong> That's what a long-term authority platform is built from: not more stories, but frameworks people can carry, use, and credit back to him.</p>
+  </div>
+</section>
+
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+
+<!-- 2. THESIS -->
+<section id="s2">
+  <div class="wrap prose">
+    <div class="eyebrow reveal"><span class="sec-num">02</span> Episode Thesis &amp; Core Message</div>
+    <h2 class="section-title reveal">One Idea,<br>Fully Landed</h2>
+    <p class="lead reveal">Every strong episode drives one idea above all others. This is that idea, and the shape of the argument that delivers it.</p>
+    <p class="reveal"><span class="mono-label">The thesis:</span> The reason you're stuck isn't your program &mdash; it's that no one ever taught you how to make decisions inside it. Results come from execution, consistency, and a handful of good decisions repeated over time. Master the framework, and the "perfect program" stops mattering.</p>
+    <p class="reveal"><span class="mono-label">The argument arc:</span> Name the frustration the audience actually feels (I'm doing a lot and nothing's working). Reframe why they're stuck (it was never the plan). Hand them the framework that replaces the confusion. Show it in the real world &mdash; including Shane's own rebuild. Leave them with one decision they can make today.</p>
+    <div class="card-grid grid-2 reveal">
+      <div class="card"><span class="card-index">i</span><div class="card-title">What They'll Feel</div><div class="card-body">Relief. "It was never that I'm broken or undisciplined &mdash; I just never had a way to decide." The pressure of chasing the perfect plan comes off.</div></div>
+      <div class="card"><span class="card-index">ii</span><div class="card-title">What They'll Learn</div><div class="card-body">A repeatable decision framework &mdash; when to push, when to hold, when "good enough today" is exactly right &mdash; that survives busy weeks and bad seasons.</div></div>
+      <div class="card"><span class="card-index">iii</span><div class="card-title">What They'll Do</div><div class="card-body">Pick their non-negotiables, commit to a real time horizon, and stop hopping. One honest decision, repeated.</div></div>
+      <div class="card"><span class="card-index">iv</span><div class="card-title">What Shane Owns</div><div class="card-body">The position of "the thinking partner for your training" &mdash; the translator of complexity into clarity no competitor is claiming.</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+
+<!-- 3. SIGNATURE FRAMEWORK -->
+<section id="s3">
+  <div class="wrap prose">
+    <div class="eyebrow reveal"><span class="sec-num">03</span> The Signature Framework</div>
+    <h2 class="section-title reveal">The Framework<br>That Names It</h2>
+    <p class="lead reveal">This episode needs one framework the audience can name, remember, and repeat back. It's the centerpiece &mdash; the teachable model that makes "you need a better framework" concrete instead of a slogan. Below is the model built for Shane to deliver on the mic, plus the language to teach it in.</p>
+
+    <div class="framework reveal">
+      <div class="fw-eyebrow">Core Model</div>
+      <div class="fw-name">The Decision Stack</div>
+      <div class="fw-tag">Four questions, asked in order, that replace "what's the perfect program?" with "what's the right decision right now?"</div>
+      <ul class="fw-steps">
+        <li><b>Anchor &mdash; What am I actually building?</b> Name the goal and the two or three non-negotiables that serve it. Everything else is negotiable. Most people skip this and end up optimizing things that don't matter.</li>
+        <li><b>Assess &mdash; What did I bring today?</b> Read your real energy, stress, sleep, and life load before the session, not the program's assumption of them. Train the human who showed up, not the one the spreadsheet planned for.</li>
+        <li><b>Adjust &mdash; Push, hold, or scale?</b> Match the day to the read. High capacity: push intensity. Low: hold the pattern and protect the habit. Depleted: scale it down but keep the promise. The decision, not the plan, drives the day.</li>
+        <li><b>Anchor Again &mdash; Did I move the non-negotiable?</b> Judge the session against the anchor, not against a perfect ideal. If you protected the thing that matters, it counted &mdash; and consistency compounds from there.</li>
+      </ul>
+    </div>
+
+    <p class="reveal" style="margin-top:32px;">The Decision Stack is deliberately built to <strong>absorb the frameworks Shane already teaches</strong> rather than compete with them. "Disciplined but flexible" lives in step 1 and 3. "Energy management" is step 2. "Execution over perfection" is the whole spine. That's how you deepen IP without cluttering it &mdash; one memorable container that organizes everything underneath.</p>
+
+    <div class="framework reveal">
+      <div class="fw-eyebrow">On-Mic Language</div>
+      <div class="fw-name">How To Teach It Out Loud</div>
+      <div class="fw-tag">Keep it conversational &mdash; the model should sound discovered, not recited.</div>
+      <ul class="fw-steps">
+        <li><b>Lead with the problem, not the model.</b> "You keep asking 'what's the best program?' That's the wrong question. The best lifters aren't running better programs &mdash; they're making better decisions."</li>
+        <li><b>Introduce the stack as a set of questions.</b> "I ask four questions, in order, every session. Not what's optimal &mdash; what's right, today."</li>
+        <li><b>Walk one real day through it.</b> Use a concrete example (a slammed workday, a bad night's sleep) and narrate the four questions live.</li>
+        <li><b>Tie it back to the anchor.</b> "The magic isn't the perfect session. It's that you protected the non-negotiable and got to do it again tomorrow."</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+
+<!-- 4. SUPPORTING TEACHING MODELS -->
+<section id="s4">
+  <div class="wrap prose">
+    <div class="eyebrow reveal"><span class="sec-num">04</span> Supporting Teaching Models</div>
+    <h2 class="section-title reveal">The Models<br>Around It</h2>
+    <p class="lead reveal">Two smaller, memorable models give the episode texture and generate their own clips &mdash; while reinforcing the same central idea. Each is designed to be nameable and quotable on its own.</p>
+
+    <div class="framework reveal">
+      <div class="fw-eyebrow">Teaching Model</div>
+      <div class="fw-name">Training vs. Exercising</div>
+      <div class="fw-tag">The distinction that reframes what the audience thinks they're even doing.</div>
+      <ul class="fw-steps">
+        <li><b>Exercising</b> is activity for its own sake &mdash; you show up, you sweat, you leave. It feels productive and goes nowhere in particular.</li>
+        <li><b>Training</b> is activity aimed at a specific adaptation, with decisions that build on each other over time. Same hour in the gym, completely different intent.</li>
+        <li><b>The punchline:</b> most people who "aren't seeing results" aren't lazy &mdash; they're exercising when they think they're training. The Decision Stack is what turns one into the other.</li>
+      </ul>
+    </div>
+
+    <div class="framework reveal">
+      <div class="fw-eyebrow">Teaching Model</div>
+      <div class="fw-name">The Penny Jar</div>
+      <div class="fw-tag">A physical image for why consistency beats intensity &mdash; and why program-hopping empties the jar.</div>
+      <ul class="fw-steps">
+        <li><b>Every good session is a penny in the jar.</b> No single penny looks like much; the jar fills through repetition, not through any one heroic day.</li>
+        <li><b>Program-hopping dumps the jar.</b> Every time you swap the plan chasing novelty, you tip out the pennies and start counting from zero &mdash; which is why nothing ever adds up.</li>
+        <li><b>The reframe:</b> stop trying to find a better jar. Keep putting pennies in the one you've got. That's the whole secret nobody wants to hear.</li>
+      </ul>
+    </div>
+
+    <p class="reveal" style="margin-top:32px;">Both models are engineered to be <strong>drawn, captioned, and repeated.</strong> "Training vs. exercising" is a swipe-worthy carousel; "the penny jar" is a visual reel and a phrase clients will quote back. Together with the Decision Stack, this episode ships three nameable pieces of IP &mdash; a strong haul for a single recording.</p>
+  </div>
+</section>
+
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+
+<!-- 5. NEW STORIES -->
+<section id="s5">
+  <div class="wrap prose">
+    <div class="eyebrow reveal"><span class="sec-num">05</span> New Stories To Tell</div>
+    <h2 class="section-title reveal">Fresh Proof,<br>Not Reruns</h2>
+    <p class="lead reveal">Episode 2 carried the Crohn's arc. This episode should reference it as a foundation but lead with <strong>new material</strong> &mdash; stories that prove the framework works on other people and in lower-stakes, more relatable moments. Prompts to pull these out live in the conversation flow; here's what to reach for.</p>
+    <div class="card-grid reveal">
+      <div class="card"><span class="card-index">01</span><div class="card-title">The "Worst Program" Client</div><div class="card-body">A client who got real results on an admittedly imperfect plan &mdash; because they executed it consistently. The living proof that execution beats optimization. If Shane has a specific name, use it.</div></div>
+      <div class="card"><span class="card-index">02</span><div class="card-title">The Program-Hopper Turned Around</div><div class="card-body">Someone who bounced between plans for years, then committed to one block and finally progressed. The penny jar, made real.</div></div>
+      <div class="card"><span class="card-index">03</span><div class="card-title">His Own Rebuild, Reframed</div><div class="card-body">Not the hospital story again &mdash; the <em>decisions</em> of the rebuild. How he ran the Decision Stack on himself when his "program" was one assisted split squat. The framework born from the fire.</div></div>
+      <div class="card"><span class="card-index">04</span><div class="card-title">The Busy-Week Save</div><div class="card-body">A recent, ordinary week where life blew up the plan and the framework kept it alive. Relatable, low-stakes, deeply useful &mdash; the anti-highlight-reel.</div></div>
+      <div class="card"><span class="card-index">05</span><div class="card-title">The Athlete Who Over-Optimized</div><div class="card-body">A driven client chasing the perfect protocol who was actually held back by it &mdash; until simplicity and consistency unlocked the progress. Speaks to the high performers.</div></div>
+      <div class="card"><span class="card-index">06</span><div class="card-title">The Mentor Lesson</div><div class="card-body">A moment a mentor taught Shane that decisions beat plans &mdash; connecting back to his origin and paying respect forward. Deepens the "how he learned to think" thread.</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+
+<!-- 6. CONVERSATION FLOW -->
+<section id="s6">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="sec-num">06</span> The Conversation Flow</div>
+    <h2 class="section-title reveal">Nine Beats,<br>One Arc</h2>
+    <p class="lead reveal">The DGM nine-part structure, tuned for a teaching episode. Each beat has a primary question (ask it warmly, like a friend), follow-up probes to go deeper, a story to fish for, and the soundbite to listen for. Tap any beat to open it.</p>
+    <div class="accordion reveal">
+
+      <div class="acc-item">
+        <button class="acc-head" aria-expanded="false"><span class="acc-cat">i</span><span class="acc-title">The Hook</span><span class="acc-count">Open cold</span><span class="acc-icon"></span></button>
+        <div class="acc-panel"><div class="acc-inner"><div class="qblock">
+          <div class="qb-label">Primary Question</div>
+          <div class="qb-primary">"What's the question everyone asks you that's completely the wrong question?"</div>
+          <div class="qb-label">Follow-Up Probes</div>
+          <ul class="qb-list"><li>"Why does 'what's the best program' miss the point?"</li><li>"What should they be asking instead?"</li></ul>
+          <div class="qb-label">Story To Fish For</div>
+          <div class="qb-note">A moment someone asked him for the perfect plan and he realized the plan was never the issue.</div>
+          <div class="qb-label">Soundbite To Listen For</div>
+          <div class="qb-note"><span class="soundbite">"The best lifters aren't running better programs. They're making better decisions."</span></div>
+        </div></div></div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-head" aria-expanded="false"><span class="acc-cat">ii</span><span class="acc-title">The Frustration</span><span class="acc-count">Name the pain</span><span class="acc-icon"></span></button>
+        <div class="acc-panel"><div class="acc-inner"><div class="qblock">
+          <div class="qb-label">Primary Question</div>
+          <div class="qb-primary">"When someone says 'I'm doing everything and nothing's working' &mdash; what's really going on?"</div>
+          <div class="qb-label">Follow-Up Probes</div>
+          <ul class="qb-list"><li>"How much of it is the plan versus how they're running it?"</li><li>"What does that frustration feel like from the inside?"</li></ul>
+          <div class="qb-label">Story To Fish For</div>
+          <div class="qb-note">The program-hopper &mdash; years of effort, no traction, until something changed.</div>
+          <div class="qb-label">Soundbite To Listen For</div>
+          <div class="qb-note"><span class="soundbite">"You're not lazy and you're not broken. You just never had a way to decide."</span></div>
+        </div></div></div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-head" aria-expanded="false"><span class="acc-cat">iii</span><span class="acc-title">The Reframe</span><span class="acc-count">Turn it</span><span class="acc-icon"></span></button>
+        <div class="acc-panel"><div class="acc-inner"><div class="qblock">
+          <div class="qb-label">Primary Question</div>
+          <div class="qb-primary">"You say most people don't need a better program &mdash; they need a better framework. Unpack that."</div>
+          <div class="qb-label">Follow-Up Probes</div>
+          <ul class="qb-list"><li>"What's the difference between a program and a framework?"</li><li>"Why does the framework outlast any single plan?"</li></ul>
+          <div class="qb-label">Story To Fish For</div>
+          <div class="qb-note">The "worst program" client who won on execution alone.</div>
+          <div class="qb-label">Soundbite To Listen For</div>
+          <div class="qb-note"><span class="soundbite">"I could write you the worst program on earth &mdash; run it consistently and you'd still win."</span></div>
+        </div></div></div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-head" aria-expanded="false"><span class="acc-cat">iv</span><span class="acc-title">The Framework</span><span class="acc-count">Teach the stack</span><span class="acc-icon"></span></button>
+        <div class="acc-panel"><div class="acc-inner"><div class="qblock">
+          <div class="qb-label">Primary Question</div>
+          <div class="qb-primary">"Walk me through how you actually decide what to do on any given day."</div>
+          <div class="qb-label">Follow-Up Probes</div>
+          <ul class="qb-list"><li>"What are the questions you ask yourself, in order?"</li><li>"Take a real day &mdash; slammed at work, bad sleep &mdash; and run it through for me."</li></ul>
+          <div class="qb-label">Story To Fish For</div>
+          <div class="qb-note">Running the Decision Stack on himself during the rebuild, when the plan was one assisted split squat.</div>
+          <div class="qb-label">Soundbite To Listen For</div>
+          <div class="qb-note"><span class="soundbite">"Not what's optimal. What's right &mdash; today."</span></div>
+        </div></div></div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-head" aria-expanded="false"><span class="acc-cat">v</span><span class="acc-title">Training vs. Exercising</span><span class="acc-count">The distinction</span><span class="acc-icon"></span></button>
+        <div class="acc-panel"><div class="acc-inner"><div class="qblock">
+          <div class="qb-label">Primary Question</div>
+          <div class="qb-primary">"What's the difference between training and just exercising?"</div>
+          <div class="qb-label">Follow-Up Probes</div>
+          <ul class="qb-list"><li>"How do you know which one you're actually doing?"</li><li>"Can the same workout be either one?"</li></ul>
+          <div class="qb-label">Story To Fish For</div>
+          <div class="qb-note">Someone convinced they were training who was really just exercising &mdash; and the shift when it clicked.</div>
+          <div class="qb-label">Soundbite To Listen For</div>
+          <div class="qb-note"><span class="soundbite">"Same hour in the gym. Completely different intent. That's the whole game."</span></div>
+        </div></div></div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-head" aria-expanded="false"><span class="acc-cat">vi</span><span class="acc-title">The Penny Jar</span><span class="acc-count">Consistency</span><span class="acc-icon"></span></button>
+        <div class="acc-panel"><div class="acc-inner"><div class="qblock">
+          <div class="qb-label">Primary Question</div>
+          <div class="qb-primary">"Why does consistency beat intensity &mdash; and why is program-hopping so costly?"</div>
+          <div class="qb-label">Follow-Up Probes</div>
+          <ul class="qb-list"><li>"What actually happens every time someone swaps the plan?"</li><li>"How long should someone stay with something before judging it?"</li></ul>
+          <div class="qb-label">Story To Fish For</div>
+          <div class="qb-note">The program-hopper who committed to one block and watched the jar finally fill.</div>
+          <div class="qb-label">Soundbite To Listen For</div>
+          <div class="qb-note"><span class="soundbite">"Stop looking for a better jar. Keep putting pennies in the one you've got."</span></div>
+        </div></div></div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-head" aria-expanded="false"><span class="acc-cat">vii</span><span class="acc-title">The Objection</span><span class="acc-count">Handle it</span><span class="acc-icon"></span></button>
+        <div class="acc-panel"><div class="acc-inner"><div class="qblock">
+          <div class="qb-label">Primary Question</div>
+          <div class="qb-primary">"What about the person who says 'but I need structure &mdash; if I'm flexible I'll just quit'?"</div>
+          <div class="qb-label">Follow-Up Probes</div>
+          <ul class="qb-list"><li>"How do discipline and flexibility actually live together?"</li><li>"When do you have to be rigid before you've earned the right to bend?"</li></ul>
+          <div class="qb-label">Story To Fish For</div>
+          <div class="qb-note">The athlete who over-optimized &mdash; rigidity as fragility, not virtue.</div>
+          <div class="qb-label">Soundbite To Listen For</div>
+          <div class="qb-note"><span class="soundbite">"Rigidity feels like commitment. It's actually fragility."</span></div>
+        </div></div></div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-head" aria-expanded="false"><span class="acc-cat">viii</span><span class="acc-title">The Application</span><span class="acc-count">Make it usable</span><span class="acc-icon"></span></button>
+        <div class="acc-panel"><div class="acc-inner"><div class="qblock">
+          <div class="qb-label">Primary Question</div>
+          <div class="qb-primary">"Someone's listening right now, stuck and overwhelmed. What's the one decision they make this week?"</div>
+          <div class="qb-label">Follow-Up Probes</div>
+          <ul class="qb-list"><li>"What are their non-negotiables &mdash; how do they pick them?"</li><li>"What do they stop doing entirely?"</li></ul>
+          <div class="qb-label">Story To Fish For</div>
+          <div class="qb-note">The busy-week save &mdash; the framework keeping an ordinary chaotic week on track.</div>
+          <div class="qb-label">Soundbite To Listen For</div>
+          <div class="qb-note"><span class="soundbite">"Pick your four. Protect them. Flex everything else. That's the week."</span></div>
+        </div></div></div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-head" aria-expanded="false"><span class="acc-cat">ix</span><span class="acc-title">The Closing Lesson</span><span class="acc-count">Land it</span><span class="acc-icon"></span></button>
+        <div class="acc-panel"><div class="acc-inner"><div class="qblock">
+          <div class="qb-label">Primary Question</div>
+          <div class="qb-primary">"If someone remembers only one thing from this conversation, what do you want it to be?"</div>
+          <div class="qb-label">Follow-Up Probes</div>
+          <ul class="qb-list"><li>"What did learning to think this way give back to you?"</li><li>"What would you tell the version of you still chasing the perfect plan?"</li></ul>
+          <div class="qb-label">Story To Fish For</div>
+          <div class="qb-note">The mentor lesson &mdash; where he first learned decisions beat plans &mdash; brought full circle.</div>
+          <div class="qb-label">Soundbite To Listen For</div>
+          <div class="qb-note"><span class="soundbite">"You don't need a better program. You need a better way to decide. That's it."</span></div>
+        </div></div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+
+<!-- 7. RUN OF SHOW -->
+<section id="s7">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="sec-num">07</span> Run Of Show</div>
+    <h2 class="section-title reveal">The Shape<br>Of The Record</h2>
+    <p class="lead reveal">A target pacing for a ~45&ndash;55 minute recording. Timings are guides, not gates &mdash; if a story is landing, let it breathe and trim elsewhere.</p>
+    <div class="ros reveal">
+      <div class="ros-row"><div class="ros-time">0:00</div><div class="ros-seg"><b>Cold Open Hook</b><span>The wrong-question hook. No intro yet &mdash; drop straight into the provocation.</span></div></div>
+      <div class="ros-row"><div class="ros-time">2:00</div><div class="ros-seg"><b>Frame The Frustration</b><span>Name the audience's pain in their own words. Earn the "that's me."</span></div></div>
+      <div class="ros-row"><div class="ros-time">8:00</div><div class="ros-seg"><b>The Reframe</b><span>Program vs. framework. The signature line, unpacked with the "worst program" story.</span></div></div>
+      <div class="ros-row"><div class="ros-time">15:00</div><div class="ros-seg"><b>Teach The Decision Stack</b><span>The centerpiece. Four questions, walked through a real day. Slow down here.</span></div></div>
+      <div class="ros-row"><div class="ros-time">26:00</div><div class="ros-seg"><b>Training vs. Exercising</b><span>The distinction, with a client example. A natural clip moment.</span></div></div>
+      <div class="ros-row"><div class="ros-time">33:00</div><div class="ros-seg"><b>The Penny Jar</b><span>Consistency over intensity; the cost of hopping. Visual, quotable.</span></div></div>
+      <div class="ros-row"><div class="ros-time">39:00</div><div class="ros-seg"><b>Objection + Application</b><span>Handle "I need structure," then give the one decision to make this week.</span></div></div>
+      <div class="ros-row"><div class="ros-time">46:00</div><div class="ros-seg"><b>Closing Lesson + CTA</b><span>Land the one-thing takeaway. Soft CTA: follow the build / grab the framework.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+
+<!-- 8. SOUNDBITE TARGETS -->
+<section id="s8">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="sec-num">08</span> Soundbite Targets</div>
+    <h2 class="section-title reveal">Lines Worth<br>Chasing</h2>
+    <p class="lead reveal">The phrases to steer toward on the mic &mdash; each one a potential clip title, caption, or pull-quote. These are targets to land naturally, not a script to read. Tap to open; copy any line.</p>
+    <div class="accordion reveal">
+      <div class="acc-item">
+        <button class="acc-head" aria-expanded="false"><span class="acc-cat">i</span><span class="acc-title">Framework Lines</span><span class="acc-count">5 lines</span><span class="acc-icon"></span></button>
+        <div class="acc-panel"><div class="acc-inner">
+          <div class="citem"><button class="copy-btn">Copy</button><div class="citem-body">You don't need a better program. You need a better way to decide.</div></div>
+          <div class="citem"><button class="copy-btn">Copy</button><div class="citem-body">The best lifters aren't running better programs. They're making better decisions.</div></div>
+          <div class="citem"><button class="copy-btn">Copy</button><div class="citem-body">I ask four questions every session. Not what's optimal &mdash; what's right, today.</div></div>
+          <div class="citem"><button class="copy-btn">Copy</button><div class="citem-body">Train the human who showed up, not the one the spreadsheet planned for.</div></div>
+          <div class="citem"><button class="copy-btn">Copy</button><div class="citem-body">If you protected the non-negotiable, it counted. Consistency compounds from there.</div></div>
+        </div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" aria-expanded="false"><span class="acc-cat">ii</span><span class="acc-title">Reframe Lines</span><span class="acc-count">4 lines</span><span class="acc-icon"></span></button>
+        <div class="acc-panel"><div class="acc-inner">
+          <div class="citem"><button class="copy-btn">Copy</button><div class="citem-body">You're not lazy and you're not broken. You just never had a way to decide.</div></div>
+          <div class="citem"><button class="copy-btn">Copy</button><div class="citem-body">I could write you the worst program on earth &mdash; run it consistently and you'd still win.</div></div>
+          <div class="citem"><button class="copy-btn">Copy</button><div class="citem-body">The plan was never the problem. The decisions inside it were.</div></div>
+          <div class="citem"><button class="copy-btn">Copy</button><div class="citem-body">Execution beats optimization. It's not close.</div></div>
+        </div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" aria-expanded="false"><span class="acc-cat">iii</span><span class="acc-title">Model Lines</span><span class="acc-count">4 lines</span><span class="acc-icon"></span></button>
+        <div class="acc-panel"><div class="acc-inner">
+          <div class="citem"><button class="copy-btn">Copy</button><div class="citem-body">Same hour in the gym. Completely different intent. That's training versus exercising.</div></div>
+          <div class="citem"><button class="copy-btn">Copy</button><div class="citem-body">Most people who aren't seeing results aren't lazy. They're exercising when they think they're training.</div></div>
+          <div class="citem"><button class="copy-btn">Copy</button><div class="citem-body">Every good session is a penny in the jar. Program-hopping dumps the jar.</div></div>
+          <div class="citem"><button class="copy-btn">Copy</button><div class="citem-body">Stop looking for a better jar. Keep putting pennies in the one you've got.</div></div>
+        </div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" aria-expanded="false"><span class="acc-cat">iv</span><span class="acc-title">Closing Lines</span><span class="acc-count">3 lines</span><span class="acc-icon"></span></button>
+        <div class="acc-panel"><div class="acc-inner">
+          <div class="citem"><button class="copy-btn">Copy</button><div class="citem-body">Rigidity feels like commitment. It's actually fragility.</div></div>
+          <div class="citem"><button class="copy-btn">Copy</button><div class="citem-body">Pick your four. Protect them. Flex everything else. That's the week.</div></div>
+          <div class="citem"><button class="copy-btn">Copy</button><div class="citem-body">You don't need a better program. You need a better way to decide. That's it.</div></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+
+<!-- 9. CLIP HUNTING -->
+<section id="s9">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="sec-num">09</span> Clip Hunting List</div>
+    <h2 class="section-title reveal">What The Editor<br>Is Listening For</h2>
+    <p class="lead reveal">The moments to flag live so the edit is easy. Each maps to a short-form asset the Level 2 engine will turn into reels, carousels, and posts.</p>
+    <div class="reel reveal">
+      <div class="reel-title">01 · The Wrong Question</div>
+      <div class="reel-row"><span class="hookline">"That's the wrong question."</span></div>
+      <div class="reel-row"><b>Type</b> Contrarian hook &nbsp;·&nbsp; <b>Asset</b> Reel + X thread opener</div>
+    </div>
+    <div class="reel reveal">
+      <div class="reel-title">02 · The Decision Stack, Walked</div>
+      <div class="reel-row"><span class="hookline">"I ask four questions, in order&hellip;"</span></div>
+      <div class="reel-row"><b>Type</b> Teaching &nbsp;·&nbsp; <b>Asset</b> Carousel + save-worthy reel</div>
+    </div>
+    <div class="reel reveal">
+      <div class="reel-title">03 · Training vs. Exercising</div>
+      <div class="reel-row"><span class="hookline">"Same hour. Different intent."</span></div>
+      <div class="reel-row"><b>Type</b> Distinction &nbsp;·&nbsp; <b>Asset</b> Carousel + reel</div>
+    </div>
+    <div class="reel reveal">
+      <div class="reel-title">04 · The Penny Jar</div>
+      <div class="reel-row"><span class="hookline">"Stop looking for a better jar."</span></div>
+      <div class="reel-row"><b>Type</b> Memorable model &nbsp;·&nbsp; <b>Asset</b> Visual reel + quote graphic</div>
+    </div>
+    <div class="reel reveal">
+      <div class="reel-title">05 · The Worst Program</div>
+      <div class="reel-row"><span class="hookline">"I could write you the worst program on earth&hellip;"</span></div>
+      <div class="reel-row"><b>Type</b> Story + reframe &nbsp;·&nbsp; <b>Asset</b> Reel</div>
+    </div>
+    <div class="reel reveal">
+      <div class="reel-title">06 · Rigidity Is Fragility</div>
+      <div class="reel-row"><span class="hookline">"Rigidity feels like commitment&hellip;"</span></div>
+      <div class="reel-row"><b>Type</b> Contrarian &nbsp;·&nbsp; <b>Asset</b> Quote graphic + reel</div>
+    </div>
+    <div class="reel reveal">
+      <div class="reel-title">07 · Pick Your Four</div>
+      <div class="reel-row"><span class="hookline">"Pick your four. Protect them."</span></div>
+      <div class="reel-row"><b>Type</b> Actionable &nbsp;·&nbsp; <b>Asset</b> Reel + email hook</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+
+<!-- 10. PREP -->
+<section id="s10">
+  <div class="wrap prose">
+    <div class="eyebrow reveal"><span class="sec-num">10</span> Preparation &amp; Talking Points</div>
+    <h2 class="section-title reveal">Come Ready<br>With These</h2>
+    <p class="lead reveal">A short prep list for Shane before the mic. Not a script &mdash; just the raw material to have loaded so the conversation flows and the stories land specific.</p>
+    <ul class="prep-list reveal">
+      <li>Have <strong>two real client stories</strong> ready with specifics &mdash; ideally the "worst program" winner and the program-hopper who turned around. Names, numbers, the turning point.</li>
+      <li>Think through your own <strong>Decision Stack on a recent ordinary day</strong> &mdash; a real slammed week you can narrate live.</li>
+      <li>Have a <strong>concrete "non-negotiables" example</strong> from your own training &mdash; what are your four, and why those?</li>
+      <li>Recall the <strong>mentor moment</strong> where you learned decisions beat plans &mdash; who, when, what they said.</li>
+      <li>Be ready to <strong>reference the comeback briefly</strong> as the origin of the lens &mdash; then move on. This episode is the framework, not the hospital.</li>
+      <li>Keep it <strong>PG on the mic</strong> for clean clips; let the raw energy live in the long-form.</li>
+      <li>Don't over-prepare the wording. The models are yours &mdash; let them sound <strong>discovered, not recited.</strong></li>
+    </ul>
+  </div>
+</section>
+
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+
+<!-- 11. PLATFORM FIT -->
+<section id="s11">
+  <div class="wrap prose">
+    <div class="eyebrow reveal"><span class="sec-num">11</span> Authority Platform Fit</div>
+    <h2 class="section-title reveal">How This<br>Compounds</h2>
+    <p class="lead reveal">This episode isn't a one-off &mdash; it's a load-bearing beam in the platform. Here's what it locks in and what it sets up.</p>
+    <div class="card-grid grid-2 reveal">
+      <div class="card"><span class="card-index">01</span><div class="card-title">Locks In The Positioning</div><div class="card-body">Moves Shane from "coach with a great story" to "the thinking partner for your training." The Decision Stack is the proof he owns the how-to-think lane.</div></div>
+      <div class="card"><span class="card-index">02</span><div class="card-title">Ships Three Pieces Of IP</div><div class="card-body">The Decision Stack, Training vs. Exercising, and the Penny Jar &mdash; nameable, quotable, and reusable across every future piece of content.</div></div>
+      <div class="card"><span class="card-index">03</span><div class="card-title">Feeds The Lead Magnet</div><div class="card-body">The Decision Stack is a one-page download waiting to happen &mdash; the natural soft-conversion asset when the funnel goes live.</div></div>
+      <div class="card"><span class="card-index">04</span><div class="card-title">Sets Up The Next Episodes</div><div class="card-body">Opens clean doors to "Pain Isn't Damage," "Train Like An Athlete After 30," and "How To Build Your Own Training Week" &mdash; each a framework extension.</div></div>
+    </div>
+    <div class="statement reveal"><p>Episode 2 made them <span class="accent">trust him.</span> Episode 3 makes them <span class="accent">think like him.</span> That's how a coach becomes a category of one.</p></div>
+  </div>
+</section>
+
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+
+<!-- 12. RECORDING-DAY CHECKLIST -->
+<section id="s12">
+  <div class="wrap prose">
+    <div class="eyebrow reveal"><span class="sec-num">12</span> Recording-Day Checklist</div>
+    <h2 class="section-title reveal">Before You<br>Hit Record</h2>
+    <ul class="prep-list reveal">
+      <li><strong>Framework locked:</strong> the Decision Stack's four steps are clear in Shane's head and can be said conversationally.</li>
+      <li><strong>Two client stories</strong> loaded with real specifics.</li>
+      <li><strong>Cold open ready:</strong> start on the wrong-question hook, not an intro.</li>
+      <li><strong>Soundbite targets skimmed</strong> once &mdash; not memorized, just primed.</li>
+      <li><strong>Run of show</strong> visible to the host for pacing.</li>
+      <li><strong>Clip moments flagged</strong> live as they happen for an easy edit.</li>
+      <li><strong>Brand name confirmed</strong> as Viking Performance in the intro, outro, and lower-thirds &mdash; consistent with the finalized handles.</li>
+      <li><strong>Soft CTA agreed:</strong> follow the build / grab the framework &mdash; no hard sell, no live offer yet.</li>
+    </ul>
+  </div>
+</section>
+
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="lockup">
+      <div class="lockup-mark"><span></span><span></span><span></span><span></span></div>
+      <div class="lockup-name">Daily Grind Media</div>
+    </div>
+    <div class="footer-mark">Stay On That Daily Grind</div>
+    <div class="footer-tag">Where authority is built, one episode at a time.</div>
+    <div class="footer-meta">Viking Performance &middot; Episode 03 Blueprint &middot; Ready To Record &middot; 2026</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+  },{threshold:0.12,rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){io.observe(e);});
+})();
+(function(){
+  document.querySelectorAll('.acc-head').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var item=btn.closest('.acc-item');
+      var open=item.classList.contains('open');
+      item.classList.toggle('open',!open);
+      btn.setAttribute('aria-expanded',String(!open));
+    });
+  });
+})();
+(function(){
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click',function(e){
+      e.stopPropagation();
+      var body=btn.closest('.citem').querySelector('.citem-body');
+      var text=body?body.innerText:'';
+      function done(){btn.textContent='Copied';btn.classList.add('copied');setTimeout(function(){btn.textContent='Copy';btn.classList.remove('copied');},1600);}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(function(){fallback(text);done();});}
+      else{fallback(text);done();}
+      function fallback(t){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(err){}document.body.removeChild(ta);}
+    });
+  });
+})();
+</script>
+</body>
+</html>
